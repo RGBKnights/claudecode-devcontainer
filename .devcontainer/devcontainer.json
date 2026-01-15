@@ -4,10 +4,8 @@
 	"name": "claude-code",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/typescript-node:dev-22",
-	"features": {
-		"ghcr.io/stu-bell/devcontainer-features/claude-code:0": {}
-	},
 	"mounts": [
 		"source=claude-code-config,target=/home/node/.claude,type=volume"
-	]
+	],
+	"postCreateCommand": "npm install -g @anthropic-ai/claude-code@latest"
 }
